@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Million ID Selector</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>Million ID Selector</h1>
+        <p>1 000 000 ID, серверное состояние, очереди и сортировка выбранного списка.</p>
+      </div>
+      <output id="globalStatus" class="status-pill">Подготовка очереди</output>
+    </header>
+
+    <main class="workspace" aria-label="Списки элементов">
+      <section class="pane" aria-labelledby="leftTitle">
+        <div class="pane-title">
+          <div>
+            <h2 id="leftTitle">Доступные элементы</h2>
+            <p id="leftCount">0 элементов</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <label class="field">
+            <span>Фильтр ID</span>
+            <input id="leftFilter" type="search" inputmode="search" autocomplete="off" placeholder="Например, 1024">
+          </label>
+
+          <form id="addForm" class="add-form">
+            <label class="field">
+              <span>Новый ID</span>
+              <input id="addInput" autocomplete="off" placeholder="Любой ID">
+            </label>
+            <button class="icon-button" type="submit" title="Добавить ID в очередь" aria-label="Добавить ID в очередь">+</button>
+          </form>
+        </div>
+
+        <output id="addStatus" class="batch-line">Очередь добавления пуста</output>
+
+        <div id="leftScroll" class="table-shell" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th class="action-column">Выбор</th>
+              </tr>
+            </thead>
+            <tbody id="leftRows"></tbody>
+          </table>
+        </div>
+
+        <output id="leftFoot" class="pane-foot">Ожидание данных</output>
+      </section>
+
+      <section class="pane" aria-labelledby="selectedTitle">
+        <div class="pane-title">
+          <div>
+            <h2 id="selectedTitle">Выбранные элементы</h2>
+            <p id="selectedCount">0 элементов</p>
+          </div>
+        </div>
+
+        <div class="toolbar toolbar-single">
+          <label class="field">
+            <span>Фильтр ID</span>
+            <input id="selectedFilter" type="search" inputmode="search" autocomplete="off" placeholder="Например, 700">
+          </label>
+        </div>
+
+        <div id="selectedScroll" class="table-shell" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th class="drag-column"></th>
+                <th>ID</th>
+                <th class="action-column">Снять</th>
+              </tr>
+            </thead>
+            <tbody id="selectedRows"></tbody>
+          </table>
+        </div>
+
+        <output id="selectedFoot" class="pane-foot">Ожидание данных</output>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

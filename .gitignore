@@ -1,0 +1,9 @@
+node_modules/
+.npm-cache/
+*.log
+*.err
+npm-debug.log*
+.env
+.DS_Store
+dist/
+coverage/

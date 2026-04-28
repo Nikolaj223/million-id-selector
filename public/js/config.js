@@ -1,0 +1,9 @@
+export const PAGE_SIZE = 20;
+export const REALTIME_BATCH_MS = 1000;
+export const ADDITION_BATCH_MS = 10000;
+export const RETRY_BACKOFF_BASE_MS = 1000;
+export const RETRY_BACKOFF_MAX_MS = 15000;
+export const SEARCH_DEBOUNCE_MS = 180;
+export const VIRTUAL_ROW_HEIGHT = 42;
+export const VIRTUAL_OVERSCAN = 8;
+export const VIRTUALIZE_AFTER = 80;
